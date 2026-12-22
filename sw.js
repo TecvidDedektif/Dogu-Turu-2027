@@ -1,5 +1,5 @@
 // Doğu Turu 2027 - internetsiz çalışma
-var SURUM = 'dt27-v2';
+var SURUM = 'dt27-v3';
 var TEMEL = ['./', './index.html', './manifest.webmanifest', './ikon-192.png', './ikon-512.png', './ikon-maskable.png'];
 
 self.addEventListener('install', function (e) {
@@ -32,7 +32,7 @@ self.addEventListener('fetch', function (e) {
 
   // Sayfa ve diğerleri: önce internet (güncel olsun), yoksa önbellek
   if (url.origin === self.location.origin || url.hostname === 'api.aladhan.com') {
-    e.respondWith(fetch(req).then(function (r) {
+    e.respondWith(fetch(req, {cache: 'no-cache'}).then(function (r) {
       if (r && r.ok) { var kopya = r.clone(); caches.open(SURUM).then(function (c) { c.put(req, kopya); }); }
       return r;
     }).catch(function () {
